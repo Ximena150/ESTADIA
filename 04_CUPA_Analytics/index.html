@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUPA Analytics | Análisis de datos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="assets/logo-culiacan-participa.webp" alt="Logotipo Culiacán Participa" class="brand-logo"><div><strong>CUPA</strong><span>ANALYTICS</span></div></div>
+    <p class="side-label">MENÚ PRINCIPAL</p>
+    <a class="nav active" href="#inicio">▦ &nbsp; Panel de análisis</a>
+    <a class="nav" href="#cargar">＋ &nbsp; Cargar información</a>
+    <a class="nav" href="#reporte">▤ &nbsp; Reporte interpretativo</a>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Análisis local + IA en línea<br><small>Los cálculos se realizan aquí; el resumen autorizado se envía a la API.</small></div>
+  </aside>
+
+  <main class="main" id="inicio">
+    <header class="topbar"><div class="heading-brand"><img src="assets/logo-culiacan-participa.webp" alt="Culiacán Participa" class="header-logo"><div><p class="eyebrow">CULIACÁN PARTICIPA · CUPA ANALYTICS</p><h1>Panel de análisis de datos</h1><p class="muted">Transforma tus bases de datos en información útil para la toma de decisiones.</p></div></div><div class="local-pill">● Procesamiento local + IA API</div></header>
+
+    <section class="upload-card" id="cargar">
+      <div class="upload-icon">⇧</div>
+      <div class="upload-copy"><h2>Cargar una base de datos</h2><p>Selecciona un archivo Excel (.xlsx, .xls) o CSV para comenzar el análisis.</p></div>
+      <label class="primary-btn" for="fileInput">Seleccionar archivo</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+      <p class="file-note" id="fileNote">Todavía no has cargado ningún archivo.</p>
+    </section>
+
+    <div class="notice" id="notice">Para probar el sistema, carga un archivo o utiliza los datos de demostración.</div>
+    <button class="secondary-btn demo-btn" id="demoBtn">Cargar datos de demostración</button>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Registros</span><strong id="totalRows">—</strong><small>Filas de información</small></article>
+      <article class="stat-card"><span>Columnas</span><strong id="totalCols">—</strong><small>Campos identificados</small></article>
+      <article class="stat-card"><span>Valores vacíos</span><strong id="missingValues">—</strong><small>Celdas sin información</small></article>
+      <article class="stat-card"><span>Campos numéricos</span><strong id="numericCols">—</strong><small>Variables cuantitativas</small></article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel table-panel">
+        <div class="panel-heading"><div><h2>Vista previa de los datos</h2><p class="muted">Primeros registros del archivo cargado</p></div><button class="text-btn" id="exportExcelBtn" disabled>Descargar Excel</button></div>
+        <div class="table-wrap" id="tableWrap"><div class="empty-state">La tabla aparecerá aquí cuando cargues información.</div></div>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Visualización</h2><p class="muted">Selecciona los campos que deseas analizar</p></div></div>
+        <div class="controls">
+          <label>Campo / categoría<select id="categorySelect" disabled></select></label>
+          <label>Valor numérico<select id="valueSelect" disabled></select></label>
+          <label>Tipo de gráfica<select id="chartType"><option value="bar">Barras</option><option value="line">Líneas</option><option value="pie">Circular</option></select></label>
+        </div>
+        <div class="chart-holder"><canvas id="dataChart"></canvas><div class="empty-state chart-empty" id="chartEmpty">Carga datos para generar una gráfica.</div></div>
+      </article>
+    </section>
+
+    <section class="panel report-panel" id="reporte">
+      <div class="panel-heading"><div><p class="eyebrow">ANÁLISIS AUTOMÁTICO</p><h2>Reporte interpretativo</h2><p class="muted">Resumen generado a partir de los datos disponibles.</p></div><span class="ai-chip">✦ Interpretación automática</span></div>
+      <div id="reportText" class="report-text"><p>Cuando cargues una base de datos, aquí aparecerá una interpretación inicial de sus resultados.</p></div>
+      <div class="report-actions"><button class="primary-btn" id="pdfBtn" disabled>Exportar reporte PDF</button><button class="secondary-btn" id="copyBtn" disabled>Copiar texto</button></div>
+      <div class="executive-ai-box">
+        <div class="ai-box-heading"><div><p class="eyebrow">NUEVA FUNCIÓN · IA GENERATIVA</p><h2>Informe ejecutivo completo</h2><p class="muted">La IA redactará un informe a partir de estadísticas agregadas y de la interpretación de la gráfica seleccionada.</p></div><span class="ai-chip">✦ OpenAI API</span></div>
+        <label class="privacy-consent"><input type="checkbox" id="aiConsent"> Confirmo que tengo autorización para enviar a un servicio externo este resumen estadístico agregado. No se enviarán las filas originales del Excel.</label>
+        <div class="report-actions"><button class="primary-btn" id="generateExecutiveBtn" disabled>✦ Generar informe con IA</button><span class="muted" id="aiStatus" aria-live="polite">Carga una base de datos para habilitar esta función.</span></div>
+        <div id="executiveReport" class="executive-report" aria-live="polite"><p>El informe ejecutivo aparecerá aquí después de generar el análisis con IA.</p></div>
+        <div class="report-actions"><button class="secondary-btn" id="executivePdfBtn" disabled>Descargar informe ejecutivo PDF</button><button class="secondary-btn" id="executiveCopyBtn" disabled>Copiar informe ejecutivo</button></div>
+        <p class="disclaimer">La IA recibe únicamente metadatos, indicadores estadísticos y resultados agrupados de la gráfica. Aun así, verifica que esos agregados no revelen información confidencial. El informe es un borrador de apoyo y debe ser revisado por personal de la institución.</p>
+      </div>
+      <p class="disclaimer">La interpretación se construye a partir de los campos, valores y agrupaciones detectados en el archivo. Esta versión no consulta todavía un modelo externo de IA. Revisa el contexto de las variables antes de utilizar el análisis en documentos oficiales.</p>
+    </section>
+    <footer>CUPA Analytics · Sistema de análisis de datos · Culiacán Participa</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

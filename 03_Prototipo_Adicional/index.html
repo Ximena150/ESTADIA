@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototipo de innovación, tecnología y datos de Culiacán Participa">
+  <title>Culiacán Participa | Ciudad inteligente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio"><span class="brand-icon">CP<span>•</span></span><span>CULIACÁN<br><b>PARTICIPA</b></span></a>
+    <div class="side-label">PLATAFORMA</div>
+    <nav class="side-nav">
+      <a class="active" href="#inicio"><span>▦</span> Panel principal</a>
+      <a href="#indicadores"><span>◫</span> Indicadores</a>
+      <a href="#analisis"><span>⌁</span> Análisis de datos</a>
+      <a href="#proyectos"><span>◎</span> Proyectos</a>
+    </nav>
+    <div class="side-label">PARTICIPACIÓN</div>
+    <nav class="side-nav">
+      <a href="#participacion"><span>♧</span> Participación ciudadana</a>
+      <a href="#transparencia"><span>◈</span> Transparencia</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Prototipo demostrativo</span><small>Versión 3.0</small></div>
+  </aside>
+
+  <main class="main" id="inicio">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <div class="breadcrumb">Plataforma ciudadana <span>/</span> <b>Panel principal</b></div>
+      <div class="top-actions"><span class="live"><i></i> SISTEMA EN LÍNEA</span><button class="profile" id="profileBtn" title="Perfil de demostración">XL</button></div>
+    </header>
+
+    <section class="welcome">
+      <div><div class="overline">CENTRO DE INFORMACIÓN CIUDADANA</div><h1>Datos que impulsan<br><em>una mejor ciudad.</em></h1><p>Explora indicadores, conoce avances y descubre cómo evoluciona Culiacán a través de la información.</p></div>
+      <div class="welcome-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="globe">⌖<span class="globe-dot"></span></div><div class="art-caption">CULIACÁN<br><b>SMART CITY</b></div></div>
+    </section>
+
+    <section class="section" id="indicadores">
+      <div class="section-head"><div><span class="kicker">VISTA GENERAL</span><h2>Indicadores de la ciudad</h2><p>Un vistazo a datos destacados de la plataforma.</p></div><div class="updated">◷ Datos ilustrativos · Noviembre 2026</div></div>
+      <div class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>Participación ciudadana</span><span class="metric-icon cyan">♧</span></div><div class="metric-value" id="participationValue">12,480</div><div class="metric-foot"><span class="positive">↗ 8.4%</span> <span>vs. periodo anterior</span></div><div class="sparkline"><i style="height:25%"></i><i style="height:38%"></i><i style="height:31%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:72%"></i><i style="height:88%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Reportes registrados</span><span class="metric-icon purple">▤</span></div><div class="metric-value">3,256</div><div class="metric-foot"><span class="positive">↗ 5.2%</span> <span>vs. periodo anterior</span></div><div class="sparkline purple-line"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:53%"></i><i style="height:75%"></i><i style="height:91%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Proyectos activos</span><span class="metric-icon orange">◈</span></div><div class="metric-value">48</div><div class="metric-foot"><span class="positive">↗ 3 nuevos</span> <span>este mes</span></div><div class="sparkline orange-line"><i style="height:28%"></i><i style="height:35%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:58%"></i><i style="height:68%"></i><i style="height:82%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>Índice de respuesta</span><span class="metric-icon green">✓</span></div><div class="metric-value">76.8<span class="unit">%</span></div><div class="metric-foot"><span class="positive">↗ 2.1%</span> <span>vs. periodo anterior</span></div><div class="progress-track"><div class="progress-fill"></div></div></article>
+      </div>
+    </section>
+
+    <section class="section analysis-section" id="analisis">
+      <div class="section-head"><div><span class="kicker">INTELIGENCIA DE DATOS</span><h2>Analiza la información</h2><p>Visualiza tendencias y compara categorías.</p></div><label class="filter-label" for="periodFilter">Periodo <select id="periodFilter"><option value="month">Últimos 6 meses</option><option value="quarter">Últimos 3 meses</option><option value="year">Últimos 12 meses</option></select></label></div>
+      <div class="charts-grid">
+        <article class="chart-card"><div class="chart-title"><div><h3>Participación a través del tiempo</h3><p>Registros ciudadanos · Datos de ejemplo</p></div><span class="chart-menu">•••</span></div><div class="chart-legend"><span><i class="legend-blue"></i> Participación</span></div><div class="chart-area"><div class="y-labels"><span>15k</span><span>10k</span><span>5k</span><span>0</span></div><div class="chart-plot"><div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><svg viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Gráfica de tendencia de participación"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39b8d3" stop-opacity=".28"/><stop offset="1" stop-color="#39b8d3" stop-opacity="0"/></linearGradient></defs><path id="chartArea" d="M0 150 C55 138 65 125 120 130 S190 95 240 110 S310 68 360 82 S430 45 480 60 S550 25 600 18 L600 190 L0 190Z" fill="url(#areaFill)"/><path id="chartLine" d="M0 150 C55 138 65 125 120 130 S190 95 240 110 S310 68 360 82 S430 45 480 60 S550 25 600 18" fill="none" stroke="#35b5d0" stroke-width="3" vector-effect="non-scaling-stroke"/><circle cx="600" cy="18" r="5" fill="#35b5d0"/></svg><div class="x-labels" id="chartLabels"><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div></div></article>
+        <article class="chart-card category-card"><div class="chart-title"><div><h3>Temas de interés</h3><p>Distribución de interacciones</p></div><span class="chart-menu">•••</span></div><div class="donut-wrap"><div class="donut"><div><b id="donutTotal">100%</b><small>Distribución</small></div></div><div class="donut-legend"><div><i class="d1"></i><span>Servicios públicos</span><b>38%</b></div><div><i class="d2"></i><span>Espacios públicos</span><b>27%</b></div><div><i class="d3"></i><span>Movilidad</span><b>21%</b></div><div><i class="d4"></i><span>Medio ambiente</span><b>14%</b></div></div></div></article>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="proyectos">
+      <div class="section-head"><div><span class="kicker">TRANSFORMACIÓN URBANA</span><h2>Proyectos destacados</h2><p>Ejemplos de iniciativas y su avance.</p></div><button class="text-button" id="showAllProjects">Ver todos <span>→</span></button></div>
+      <div class="project-grid" id="projectGrid">
+        <article class="project-card"><div class="project-visual visual-one"><span>🌳</span><small>MEDIO AMBIENTE</small></div><div class="project-body"><div class="project-title"><h3>Espacios verdes urbanos</h3><b>72%</b></div><p>Mejoramiento y recuperación de áreas verdes.</p><div class="project-progress"><i style="width:72%"></i></div><small>Avance ilustrativo</small></div></article>
+        <article class="project-card"><div class="project-visual visual-two"><span>💡</span><small>INFRAESTRUCTURA</small></div><div class="project-body"><div class="project-title"><h3>Iluminación eficiente</h3><b>54%</b></div><p>Modernización del alumbrado público.</p><div class="project-progress"><i style="width:54%"></i></div><small>Avance ilustrativo</small></div></article>
+        <article class="project-card"><div class="project-visual visual-three"><span>🚲</span><small>MOVILIDAD</small></div><div class="project-body"><div class="project-title"><h3>Movilidad sustentable</h3><b>38%</b></div><p>Alternativas de movilidad para la ciudad.</p><div class="project-progress"><i style="width:38%"></i></div><small>Avance ilustrativo</small></div></article>
+      </div>
+    </section>
+
+    <section class="section participation-section" id="participacion">
+      <div class="participation-copy"><span class="kicker">TECNOLOGÍA CON PROPÓSITO</span><h2>La información también es una forma de participar.</h2><p>Conoce los datos, identifica oportunidades y forma parte de las decisiones que construyen el futuro de Culiacán.</p><a class="primary-btn" href="#transparencia">Conoce la transparencia <span>↗</span></a></div>
+      <div class="participation-stats"><div><b>01</b><span>Infórmate con datos</span></div><div><b>02</b><span>Identifica necesidades</span></div><div><b>03</b><span>Propón soluciones</span></div></div>
+    </section>
+
+    <section class="section transparency-section" id="transparencia">
+      <div class="transparency-box"><div class="trans-icon">◈</div><div><span class="kicker">TRANSPARENCIA Y CONFIANZA</span><h2>Información clara, decisiones informadas.</h2><p>Consulta datos y avances para comprender mejor los retos y oportunidades de nuestra ciudad.</p></div><button class="outline-btn" id="infoBtn">Acerca de los datos <span>→</span></button></div>
+      <p class="disclaimer" id="dataNote">Nota: todos los indicadores, porcentajes y proyectos de esta pantalla son ficticios y se utilizan únicamente para demostrar el diseño del prototipo.</p>
+    </section>
+    <footer><a class="brand footer-brand" href="#inicio"><span class="brand-icon">CP<span>•</span></span><span>CULIACÁN<br><b>PARTICIPA</b></span></a><span>Innovación · Datos · Participación</span><small>Prototipo académico demostrativo · 2026</small></footer>
+  </main>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal" aria-label="Cerrar">×</button><span class="kicker">INFORMACIÓN DEL PROTOTIPO</span><h3>Datos para explorar, no cifras oficiales.</h3><p>Este panel utiliza información simulada para mostrar cómo podría organizarse un espacio digital de indicadores ciudadanos. No representa estadísticas oficiales del Ayuntamiento ni está conectado a sistemas institucionales.</p><button class="primary-btn" id="acceptModal">Entendido</button></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

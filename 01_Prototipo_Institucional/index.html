@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Propuesta conceptual de rediseño web para Culiacán Participa.">
+  <title>Culiacán Participa | Propuesta de rediseño</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #10283f;
+      --navy-2: #173b59;
+      --blue: #246080;
+      --gold: #c7a66a;
+      --cream: #f5f3ee;
+      --paper: #fffefa;
+      --ink: #1c2b36;
+      --muted: #64717a;
+      --line: #e6e4dd;
+      --shadow: 0 18px 50px rgba(16,40,63,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .demo-bar { background: #f0e7d7; color: #5c4828; text-align: center; padding: 8px 16px; font-size: .78rem; letter-spacing: .04em; }
+    .topline { background: var(--navy); color: #d9e2e8; font-size: .78rem; }
+    .topline-inner { max-width: 1180px; margin: auto; padding: 9px 24px; display:flex; justify-content:space-between; gap:16px; }
+    .topline a { color: #f1d9aa; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,254,250,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(16,40,63,.08); }
+    .nav-wrap { max-width: 1180px; margin:auto; padding: 15px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width: 230px; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; background:var(--navy); color:var(--gold); border-radius:12px; font-family:Manrope,sans-serif; font-weight:800; font-size:1.1rem; }
+    .brand-name { font-family:Manrope,sans-serif; color:var(--navy); font-size:.96rem; font-weight:800; line-height:1.15; letter-spacing:-.03em; }
+    .brand-name span { display:block; color:var(--muted); font:600 .62rem "DM Sans",sans-serif; letter-spacing:.17em; margin-top:4px; }
+    nav { display:flex; align-items:center; gap:25px; }
+    nav a { font-size:.85rem; font-weight:600; color:#394b58; transition:.2s; }
+    nav a:hover { color:var(--blue); }
+    .nav-cta,.btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 18px; border-radius:5px; font-weight:700; font-size:.86rem; transition:.2s; cursor:pointer; }
+    .nav-cta,.btn-primary { background:var(--gold); color:var(--navy); border:1px solid var(--gold); }
+    .nav-cta:hover,.btn-primary:hover { background:#d7bb88; transform:translateY(-2px); }
+    .menu-toggle { display:none; background:none; border:0; color:var(--navy); font-size:1.6rem; cursor:pointer; }
+    .hero { min-height:610px; position:relative; display:flex; align-items:center; color:white; overflow:hidden; background:linear-gradient(90deg,rgba(9,29,47,.94) 0%,rgba(9,29,47,.78) 48%,rgba(9,29,47,.22) 100%),url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85") center/cover; }
+    .hero:after { content:""; position:absolute; inset:auto 0 0; height:5px; background:var(--gold); }
+    .hero-inner { max-width:1180px; width:100%; margin:auto; padding:95px 24px 110px; position:relative; z-index:1; }
+    .eyebrow { color:var(--gold); font-size:.76rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; display:flex; align-items:center; gap:12px; }
+    .eyebrow:before { content:""; width:34px; height:1px; background:currentColor; }
+    h1,h2,h3 { font-family:Manrope,sans-serif; }
+    .hero h1 { max-width:720px; font-size:clamp(2.7rem,6vw,5.3rem); line-height:1.04; letter-spacing:-.055em; margin:22px 0; }
+    .hero h1 em { color:#e1c58e; font-style:normal; }
+    .hero p { max-width:570px; color:#e0e7eb; font-size:1.08rem; line-height:1.8; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:32px; }
+    .btn-outline { border:1px solid rgba(255,255,255,.55); color:white; background:rgba(255,255,255,.06); }
+    .btn-outline:hover { background:rgba(255,255,255,.16); }
+    .hero-note { margin-top:48px; color:#c7d0d7; font-size:.76rem; letter-spacing:.08em; }
+    .section { padding:94px 24px; }
+    .container { max-width:1180px; margin:auto; }
+    .section-head { max-width:690px; margin-bottom:42px; }
+    .section-head.center { text-align:center; margin-left:auto; margin-right:auto; }
+    .section-head.center .eyebrow { justify-content:center; }
+    .section-head h2 { color:var(--navy); font-size:clamp(2rem,4vw,3.15rem); line-height:1.13; letter-spacing:-.045em; margin:15px 0; }
+    .section-head p { color:var(--muted); font-size:1rem; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
+    .about-photo { min-height:430px; border-radius:8px; overflow:hidden; position:relative; box-shadow:var(--shadow); background:url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85") center/cover; }
+    .photo-tag { position:absolute; left:22px; bottom:22px; padding:18px 22px; background:var(--paper); color:var(--navy); max-width:245px; box-shadow:var(--shadow); }
+    .photo-tag strong { display:block; font:800 1.3rem Manrope,sans-serif; }
+    .photo-tag span { color:var(--muted); font-size:.78rem; }
+    .about-copy h2 { font-size:clamp(2rem,4vw,3rem); color:var(--navy); line-height:1.12; letter-spacing:-.04em; margin:15px 0 20px; }
+    .about-copy p { color:var(--muted); margin-bottom:17px; }
+    .text-link { display:inline-flex; align-items:center; gap:10px; margin-top:10px; color:var(--blue); font-weight:700; border-bottom:1px solid var(--gold); padding-bottom:5px; }
+    .pillars { background:var(--cream); }
+    .pillar-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+    .pillar { background:var(--paper); padding:28px 24px; min-height:235px; border:1px solid var(--line); transition:.25s; }
+    .pillar:hover { transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--gold); }
+    .pillar-icon { width:47px; height:47px; display:grid; place-items:center; background:#f0e8d9; color:var(--navy); border-radius:50%; font-size:1.3rem; margin-bottom:24px; }
+    .pillar h3 { color:var(--navy); font-size:1.13rem; margin-bottom:10px; }
+    .pillar p { color:var(--muted); font-size:.88rem; }
+    .axes-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .axis { padding:25px 19px; border-top:3px solid var(--gold); background:white; box-shadow:0 8px 25px rgba(16,40,63,.06); }
+    .axis small { color:var(--gold); font-weight:800; letter-spacing:.1em; }
+    .axis h3 { color:var(--navy); font-size:1.05rem; margin:14px 0 8px; }
+    .axis p { color:var(--muted); font-size:.84rem; }
+    .impact { background:var(--navy); color:white; }
+    .impact .section-head h2 { color:white; }
+    .impact .section-head p { color:#c5d0d8; }
+    .impact-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .metric { padding:25px 20px; border-left:1px solid rgba(255,255,255,.2); }
+    .metric strong { display:block; color:#e3c58d; font:800 clamp(2rem,4vw,3.2rem) Manrope,sans-serif; letter-spacing:-.05em; }
+    .metric span { display:block; color:#d3dde4; font-size:.88rem; margin-top:8px; }
+    .metric-note { color:#9eabb5; font-size:.73rem; margin-top:28px; }
+    .news { background:#fbfaf6; }
+    .news-grid { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:18px; }
+    .news-card { background:white; border:1px solid var(--line); overflow:hidden; }
+    .news-image { height:190px; background-size:cover; background-position:center; }
+    .news-card:first-child .news-image { height:230px; }
+    .news-content { padding:22px; }
+    .news-content small { color:#9a7a42; text-transform:uppercase; font-weight:800; letter-spacing:.12em; font-size:.68rem; }
+    .news-content h3 { color:var(--navy); font-size:1.12rem; line-height:1.35; margin:10px 0; }
+    .news-content p { color:var(--muted); font-size:.86rem; }
+    .contact { background:var(--cream); }
+    .contact-box { display:grid; grid-template-columns:1fr 1fr; gap:50px; background:var(--paper); padding:48px; box-shadow:var(--shadow); }
+    .contact-box h2 { color:var(--navy); font-size:2.3rem; line-height:1.15; margin:12px 0 17px; }
+    .contact-box p { color:var(--muted); }
+    .contact-details { margin-top:28px; display:grid; gap:12px; color:var(--navy); font-size:.9rem; }
+    form { display:grid; gap:13px; }
+    input,textarea { width:100%; padding:14px 15px; border:1px solid var(--line); background:#fff; font:inherit; color:var(--ink); outline:none; border-radius:3px; }
+    input:focus,textarea:focus { border-color:var(--blue); }
+    textarea { min-height:115px; resize:vertical; }
+    form button { border:0; justify-self:start; }
+    footer { background:#0b2033; color:#d5dee5; padding:45px 24px 22px; }
+    .footer-inner { max-width:1180px; margin:auto; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+    footer .brand-name { color:white; }
+    footer .brand-name span { color:#aab8c3; }
+    footer p { max-width:390px; color:#aab8c3; font-size:.84rem; margin-top:15px; }
+    .footer-links { display:flex; gap:20px; flex-wrap:wrap; font-size:.84rem; }
+    .copyright { max-width:1180px; margin:32px auto 0; padding-top:18px; border-top:1px solid rgba(255,255,255,.13); color:#8fa0ad; font-size:.74rem; }
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .toast { position:fixed; right:20px; bottom:20px; background:var(--navy); color:white; padding:14px 18px; border-left:4px solid var(--gold); box-shadow:var(--shadow); z-index:50; opacity:0; transform:translateY(15px); transition:.25s; pointer-events:none; font-size:.9rem; }
+    .toast.show { opacity:1; transform:none; }
+    @media (max-width: 900px) {
+      nav { gap:13px; }
+      nav a { font-size:.78rem; }
+      .nav-cta { display:none; }
+      .pillar-grid { grid-template-columns:repeat(2,1fr); }
+      .axes-grid { grid-template-columns:repeat(3,1fr); }
+      .about-grid { gap:35px; }
+      .news-grid { grid-template-columns:1fr 1fr; }
+      .news-card:first-child { grid-column:span 2; }
+    }
+    @media (max-width: 680px) {
+      .topline-inner { justify-content:center; text-align:center; }
+      .topline-inner span:last-child { display:none; }
+      .nav-wrap { padding:12px 18px; }
+      .menu-toggle { display:block; }
+      nav { display:none; position:absolute; top:100%; left:0; right:0; background:var(--paper); padding:18px 24px 24px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:17px; box-shadow:var(--shadow); }
+      nav.open { display:flex; }
+      nav a { font-size:.95rem; }
+      .hero { min-height:570px; background-position:60% center; }
+      .hero-inner { padding:80px 22px; }
+      .hero h1 { font-size:2.8rem; }
+      .hero p { font-size:.98rem; }
+      .section { padding:70px 20px; }
+      .about-grid,.contact-box { grid-template-columns:1fr; }
+      .about-photo { min-height:310px; order:2; }
+      .pillar-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .pillar { padding:21px 17px; min-height:220px; }
+      .axes-grid { grid-template-columns:1fr 1fr; }
+      .impact-grid { grid-template-columns:1fr 1fr; }
+      .metric { padding:18px 12px; }
+      .news-grid { grid-template-columns:1fr; }
+      .news-card:first-child { grid-column:auto; }
+      .news-card:first-child .news-image,.news-image { height:190px; }
+      .contact-box { padding:28px 22px; gap:28px; }
+      .contact-box h2 { font-size:2rem; }
+      .footer-inner { flex-direction:column; }
+    }
+    @media (max-width:390px) { .pillar-grid,.axes-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">PROPUESTA CONCEPTUAL · PROTOTIPO 01 · NO ES EL SITIO OFICIAL</div>
+  <div class="topline">
+    <div class="topline-inner">
+      <span>Participación ciudadana para construir comunidad</span>
+      <span>Culiacán, Sinaloa · <a href="#contacto">Contáctanos</a></span>
+    </div>
+  </div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Culiacán Participa, inicio">
+        <div class="brand-mark">CP</div>
+        <div class="brand-name">CULIACÁN PARTICIPA<span>CONSTRUYENDO COMUNIDAD</span></div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a href="#pilares">Pilares</a><a href="#ejes">Ejes de acción</a><a href="#impacto">Impacto</a><a href="#noticias">Noticias</a>
+      </nav>
+      <a class="nav-cta" href="#contacto">Participa con nosotros ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="eyebrow">Una ciudad se construye en comunidad</div>
+        <h1>El cambio comienza cuando <em>participamos.</em></h1>
+        <p>Impulsamos la colaboración entre ciudadanía, instituciones y comunidad para construir un Culiacán con más oportunidades, confianza y paz.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#nosotros">Conoce nuestro trabajo <span>→</span></a>
+          <a class="btn btn-outline" href="#ejes">Explora nuestros ejes</a>
+        </div>
+        <div class="hero-note">DIÁLOGO · COLABORACIÓN · ACCIÓN COLECTIVA</div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <div class="photo-tag"><strong>Una comunidad activa</strong><span>Personas que participan, colaboran y transforman su entorno.</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">Quiénes somos</div>
+          <h2>Unimos esfuerzos para construir un mejor futuro.</h2>
+          <p>Culiacán Participa es una iniciativa que promueve la participación y la corresponsabilidad social. Esta propuesta de diseño presenta una manera más clara y cercana de comunicar sus objetivos, proyectos y resultados.</p>
+          <p>Creemos que los cambios duraderos se construyen mediante el diálogo, la confianza y la colaboración entre todos los sectores de la sociedad.</p>
+          <a class="text-link" href="#pilares">Conoce nuestros pilares <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillars" id="pilares">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Nuestra forma de trabajar</div>
+          <h2>Cuatro pilares para fortalecer la comunidad</h2>
+          <p>Un enfoque integral que conecta a las personas, las instituciones y los espacios donde convivimos.</p>
+        </div>
+        <div class="pillar-grid">
+          <article class="pillar reveal"><div class="pillar-icon">▦</div><h3>Instituciones</h3><p>Promover la colaboración, la confianza y el trabajo coordinado entre instituciones y ciudadanía.</p></article>
+          <article class="pillar reveal"><div class="pillar-icon">✦</div><h3>Jóvenes</h3><p>Impulsar oportunidades para que las juventudes participen y sean protagonistas del cambio.</p></article>
+          <article class="pillar reveal"><div class="pillar-icon">⌂</div><h3>Tejido social</h3><p>Fortalecer los vínculos comunitarios, la convivencia y la participación en los espacios públicos.</p></article>
+          <article class="pillar reveal"><div class="pillar-icon">♡</div><h3>Familias y sociedad</h3><p>Reconocer el papel de las familias y de la sociedad en la construcción de entornos seguros.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ejes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Del compromiso a la acción</div>
+          <h2>Ejes que impulsan la transformación</h2>
+          <p>Programas y líneas de trabajo que pueden presentarse de forma sencilla para que cada visitante encuentre cómo involucrarse.</p>
+        </div>
+        <div class="axes-grid">
+          <article class="axis reveal"><small>01 / PERSONAS</small><h3>Ser Policía</h3><p>Reconocimiento, proximidad y fortalecimiento de la confianza.</p></article>
+          <article class="axis reveal"><small>02 / FUTURO</small><h3>Ser Joven</h3><p>Participación, liderazgo y oportunidades para las juventudes.</p></article>
+          <article class="axis reveal"><small>03 / ECONOMÍA</small><h3>Empresa</h3><p>Vinculación y compromiso del sector productivo con la comunidad.</p></article>
+          <article class="axis reveal"><small>04 / COMUNIDAD</small><h3>Comunidad y Familias</h3><p>Convivencia, redes de apoyo y fortalecimiento del entorno.</p></article>
+          <article class="axis reveal"><small>05 / INCLUSIÓN</small><h3>Reinserción Social</h3><p>Segundas oportunidades e integración social.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section impact" id="impacto">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Resultados que cuentan</div>
+          <h2>El impacto también se construye con datos.</h2>
+          <p>Un espacio para comunicar avances, actividades y resultados de manera transparente. Las cifras siguientes son ejemplos visuales y deben sustituirse por datos oficiales verificados.</p>
+        </div>
+        <div class="impact-grid">
+          <div class="metric reveal"><strong data-count="25">0</strong><span>Proyectos comunitarios</span></div>
+          <div class="metric reveal"><strong data-count="1200">0</strong><span>Personas participantes</span></div>
+          <div class="metric reveal"><strong data-count="18">0</strong><span>Alianzas de colaboración</span></div>
+          <div class="metric reveal"><strong data-count="32">0</strong><span>Actividades realizadas</span></div>
+        </div>
+        <p class="metric-note">* Indicadores ilustrativos de este prototipo; no representan resultados reales de la organización.</p>
+      </div>
+    </section>
+
+    <section class="section news" id="noticias">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Actualidad</div>
+          <h2>Historias de participación</h2>
+          <p>Un espacio editorial para compartir actividades, proyectos y noticias de la comunidad.</p>
+        </div>
+        <div class="news-grid">
+          <article class="news-card reveal"><div class="news-image" style="background-image:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80')"></div><div class="news-content"><small>Comunidad · Ejemplo</small><h3>La colaboración ciudadana como motor de cambio</h3><p>Presenta iniciativas que fortalecen los lazos entre vecinos y promueven espacios de convivencia.</p></div></article>
+          <article class="news-card reveal"><div class="news-image" style="background-image:url('https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80')"></div><div class="news-content"><small>Juventudes · Ejemplo</small><h3>Jóvenes que participan y transforman</h3><p>Comparte experiencias de liderazgo, aprendizaje y participación juvenil.</p></div></article>
+          <article class="news-card reveal"><div class="news-image" style="background-image:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80')"></div><div class="news-content"><small>Alianzas · Ejemplo</small><h3>Sumar esfuerzos para alcanzar objetivos comunes</h3><p>Da visibilidad a las alianzas entre organizaciones, empresas e instituciones.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <div class="container contact-box reveal">
+        <div>
+          <div class="eyebrow">Hagamos equipo</div>
+          <h2>Tu participación hace la diferencia.</h2>
+          <p>¿Tienes una propuesta, quieres conocer nuestros proyectos o te interesa colaborar? Este formulario es una demostración visual para el prototipo.</p>
+          <div class="contact-details"><span>⌖ Culiacán, Sinaloa, México</span><span>✉ contacto@culiacanparticipa.com (dato ilustrativo)</span><span>↗ Redes sociales institucionales</span></div>
+        </div>
+        <form id="contactForm">
+          <input type="text" name="nombre" placeholder="Nombre completo" required>
+          <input type="email" name="correo" placeholder="Correo electrónico" required>
+          <input type="text" name="asunto" placeholder="Asunto">
+          <textarea name="mensaje" placeholder="Cuéntanos cómo te gustaría participar..." required></textarea>
+          <button class="btn btn-primary" type="submit">Enviar mensaje de prueba →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#inicio"><div class="brand-mark">CP</div><div class="brand-name">CULIACÁN PARTICIPA<span>CONSTRUYENDO COMUNIDAD</span></div></a>
+        <p>Una propuesta conceptual de rediseño enfocada en comunicar mejor la participación, la colaboración y el impacto social.</p>
+      </div>
+      <div class="footer-links"><a href="#nosotros">Nosotros</a><a href="#pilares">Pilares</a><a href="#ejes">Ejes</a><a href="#impacto">Impacto</a><a href="#contacto">Contacto</a></div>
+    </div>
+    <div class="copyright">© 2026 · Prototipo de demostración no oficial. Contenido, métricas y datos de contacto sujetos a validación.</div>
+  </footer>
+  <div class="toast" id="toast" role="status">Esta función es demostrativa en el prototipo.</div>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const counters = document.querySelectorAll("[data-count]");
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const duration = 1100;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          el.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3))).toLocaleString("es-MX") + "+";
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => countObserver.observe(el));
+
+    const toast = document.getElementById("toast");
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>

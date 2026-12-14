@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototipo ciudadano y social de Culiacán Participa">
+  <title>Culiacán Participa | Tu voz transforma</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Culiacán Participa, inicio">
+      <span class="brand-mark">CP</span>
+      <span>Culiacán <strong>Participa</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#inicio">Inicio</a>
+      <a href="#reportar">Reportar</a>
+      <a href="#propuestas">Propuestas</a>
+      <a href="#comunidad">Comunidad</a>
+      <a href="#seguimiento">Seguimiento</a>
+    </nav>
+    <a class="header-cta" href="#reportar">Participa ahora <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="pulse"></span> PARTICIPACIÓN CIUDADANA</span>
+        <h1>Tu voz puede<br>transformar <em>Culiacán.</em></h1>
+        <p>Una ciudad mejor se construye entre todas y todos. Comparte tus ideas, reporta lo que necesita atención y participa en tu comunidad.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reportar">Hacer un reporte <span>→</span></a>
+          <a class="btn btn-outline" href="#propuestas">Compartir una idea</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span> Tu participación hace la diferencia.</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración de comunidad participando">
+        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+        <div class="city-card">
+          <div class="city-sun"></div>
+          <div class="city-hill hill-one"></div><div class="city-hill hill-two"></div>
+          <div class="building b-one"></div><div class="building b-two"></div><div class="building b-three"></div>
+          <div class="tree tree-one">✦</div><div class="tree tree-two">✦</div>
+          <div class="people"><span>●</span><span>●</span><span>●</span></div>
+          <div class="city-caption"><b>Una ciudad</b><br>que construimos juntos</div>
+        </div>
+        <div class="floating-tag tag-top">💡 Ideas que inspiran</div>
+        <div class="floating-tag tag-bottom">🤝 Comunidad activa</div>
+      </div>
+    </section>
+
+    <section class="quick-stats" aria-label="Áreas de participación">
+      <div><span class="stat-icon blue">⌖</span><span><b>Reporta</b><small>Situaciones de tu colonia</small></span></div>
+      <div><span class="stat-icon orange">✦</span><span><b>Propón</b><small>Ideas para mejorar la ciudad</small></span></div>
+      <div><span class="stat-icon green">♡</span><span><b>Participa</b><small>Construye comunidad</small></span></div>
+    </section>
+
+    <section class="section report-section" id="reportar">
+      <div class="section-heading">
+        <div><span class="eyebrow">TU COLONIA CUENTA</span><h2>¿Qué necesita mejorar?</h2></div>
+        <p>Cuéntanos qué sucede en tu comunidad. Tu reporte quedará registrado en este prototipo.</p>
+      </div>
+      <div class="report-layout">
+        <div class="issue-list">
+          <article class="issue-card"><span class="issue-icon">💡</span><div><b>Alumbrado público</b><small>Lámparas apagadas o dañadas</small></div><span>→</span></article>
+          <article class="issue-card"><span class="issue-icon">🛣️</span><div><b>Baches y vialidades</b><small>Calles y banquetas en mal estado</small></div><span>→</span></article>
+          <article class="issue-card"><span class="issue-icon">🗑️</span><div><b>Basura y limpieza</b><small>Recolección y espacios públicos</small></div><span>→</span></article>
+          <article class="issue-card"><span class="issue-icon">🌳</span><div><b>Parques y áreas verdes</b><small>Mantenimiento de espacios comunes</small></div><span>→</span></article>
+        </div>
+        <form class="panel form-panel" id="reportForm">
+          <div class="form-title"><div><span class="eyebrow">FORMULARIO CIUDADANO</span><h3>Levanta un reporte</h3></div><span class="form-symbol">✎</span></div>
+          <label for="reportCategory">Tipo de reporte <span>*</span></label>
+          <select id="reportCategory" required>
+            <option value="">Selecciona una categoría</option>
+            <option>Alumbrado público</option><option>Baches y vialidades</option><option>Basura y limpieza</option><option>Parques y áreas verdes</option><option>Agua potable</option><option>Otro</option>
+          </select>
+          <label for="reportLocation">Ubicación o colonia <span>*</span></label>
+          <input id="reportLocation" type="text" placeholder="Ej. Colonia Centro, calle..." required maxlength="100">
+          <label for="reportDescription">Describe la situación <span>*</span></label>
+          <textarea id="reportDescription" rows="3" placeholder="Explica brevemente qué sucede..." required maxlength="500"></textarea>
+          <label for="reportContact">Correo de contacto (opcional)</label>
+          <input id="reportContact" type="email" placeholder="correo@ejemplo.com">
+          <button class="btn btn-primary full" type="submit">Enviar reporte <span>→</span></button>
+          <p class="form-hint">* Este es un prototipo demostrativo. Los datos se guardan solamente en este navegador.</p>
+          <div class="form-message" id="reportMessage" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="idea-section" id="propuestas">
+      <div class="idea-copy">
+        <span class="eyebrow light">LAS GRANDES MEJORAS COMIENZAN CON UNA IDEA</span>
+        <h2>¿Qué harías para<br>mejorar Culiacán?</h2>
+        <p>Comparte una propuesta para hacer de tu colonia y nuestra ciudad un mejor lugar para vivir.</p>
+        <a href="#proposalForm" class="btn btn-light">Compartir mi propuesta <span>→</span></a>
+      </div>
+      <div class="idea-decoration"><div class="idea-bubble">“</div><div class="idea-note">Las buenas ideas<br>nos unen <span>✦</span></div><div class="idea-spark">✳</div></div>
+    </section>
+
+    <section class="section proposal-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">IDEAS DE LA COMUNIDAD</span><h2>Propuestas ciudadanas</h2></div>
+        <p>Un espacio para compartir iniciativas que pueden generar cambios positivos.</p>
+      </div>
+      <div class="proposal-layout">
+        <div class="proposal-feed" id="proposalFeed">
+          <article class="proposal-card"><span class="proposal-tag">ESPACIOS PÚBLICOS</span><h3>Recuperar los parques de nuestra colonia</h3><p>Organizar jornadas vecinales para limpiar, reforestar y cuidar las áreas verdes.</p><div class="proposal-meta">Comunidad · Ejemplo de propuesta</div></article>
+          <article class="proposal-card"><span class="proposal-tag orange-tag">MOVILIDAD</span><h3>Más cruces peatonales seguros</h3><p>Mejorar la señalización y los cruces cerca de escuelas y zonas concurridas.</p><div class="proposal-meta">Comunidad · Ejemplo de propuesta</div></article>
+        </div>
+        <form class="panel proposal-form" id="proposalForm">
+          <span class="eyebrow">TU IDEA IMPORTA</span><h3>Comparte tu propuesta</h3>
+          <label for="proposalTitle">Título de tu idea <span>*</span></label>
+          <input id="proposalTitle" required maxlength="80" placeholder="Ej. Más áreas verdes">
+          <label for="proposalCategory">Tema <span>*</span></label>
+          <select id="proposalCategory" required><option value="">Selecciona un tema</option><option>Espacios públicos</option><option>Seguridad vial</option><option>Medio ambiente</option><option>Servicios públicos</option><option>Cultura y deporte</option><option>Otro</option></select>
+          <label for="proposalDescription">¿En qué consiste? <span>*</span></label>
+          <textarea id="proposalDescription" rows="3" required maxlength="400" placeholder="Cuéntanos cómo ayudaría a tu comunidad..."></textarea>
+          <button class="btn btn-secondary full" type="submit">Publicar propuesta <span>→</span></button>
+          <div class="form-message" id="proposalMessage" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="community-section" id="comunidad">
+      <div class="section-heading">
+        <div><span class="eyebrow">HAGAMOS EQUIPO</span><h2>Una ciudad se construye en comunidad</h2></div>
+        <p>Pequeñas acciones, cuando se hacen en conjunto, pueden lograr grandes cambios.</p>
+      </div>
+      <div class="community-grid">
+        <article class="community-card"><span>🌱</span><h3>Cuida tus espacios</h3><p>Contribuye a mantener limpios y agradables los lugares que compartimos.</p></article>
+        <article class="community-card"><span>🙋</span><h3>Haz escuchar tu voz</h3><p>Comparte necesidades e ideas para mejorar tu entorno.</p></article>
+        <article class="community-card"><span>🤝</span><h3>Colabora con otros</h3><p>Participa en iniciativas que fortalezcan los lazos vecinales.</p></article>
+      </div>
+    </section>
+
+    <section class="section tracking-section" id="seguimiento">
+      <div class="tracking-copy"><span class="eyebrow">DA SEGUIMIENTO</span><h2>Tu reporte, paso a paso.</h2><p>Consulta los reportes que hayas registrado desde este navegador usando su folio.</p></div>
+      <form class="tracking-box" id="trackingForm"><label for="trackingCode">Número de folio</label><div class="tracking-input"><input id="trackingCode" placeholder="Ej. CP-123456" required><button class="btn btn-primary" type="submit">Consultar</button></div><div id="trackingResult" class="tracking-result" role="status" aria-live="polite">Aquí aparecerá la información de tu reporte.</div></form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark">CP</span><span>Culiacán <strong>Participa</strong></span></a><p>Tu voz transforma nuestra ciudad.</p><small>Prototipo académico demostrativo · Culiacán, Sinaloa</small></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
